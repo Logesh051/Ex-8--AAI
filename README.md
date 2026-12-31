@@ -24,36 +24,25 @@ Step 11: Perform speech recognition with exceptional handling:<Br>
 <H3>Program:</H3>
 
 ```python
-!pip install speechrecognition
-!apt-get install -y portaudio19-dev
-!pip install PyAudio
-
 import speech_recognition as sr
 
-# Create a Recognizer object
 r = sr.Recognizer()
 
-# Replace 'your_audio_file.wav' with the name of your uploaded audio file
-# You can also specify the full path if it's in a subfolder, e.g., 'my_folder/my_audio.wav'
-audio_file_path = 'split.wav'
-
 try:
-    with sr.AudioFile(audio_file_path) as source:
-        print(f"Processing audio from {audio_file_path}...")
-        audio_data = r.record(source)  # Read the entire audio file
-        
-    text = r.recognize_google(audio_data)
-    print("You said:", text)
+    with sr.AudioFile("split.wav") as source:
+        audio = r.record(source)
+
+    text = r.recognize_google(audio)
+    print("Recognized Speech:", text)
 
 except FileNotFoundError:
-    print(f"Error: Audio file '{audio_file_path}' not found. Make sure you've uploaded it correctly.")
-except sr.UnknownValueError:
-    print("Sorry, could not understand the audio.")
-except sr.RequestError as e:
-    print(f"Error with the request to Google Speech Recognition service: {e}")
-except Exception as e:
-    print(f"An unexpected error occurred: {e}")
+    print("Audio file not found.")
 
+except sr.UnknownValueError:
+    print("Speech could not be understood.")
+
+except sr.RequestError:
+    print("Speech recognition service unavailable.")
 ```
 
 <H3> Output:</H3>
